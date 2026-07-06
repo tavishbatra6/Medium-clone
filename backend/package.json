@@ -1,0 +1,23 @@
+{
+  "name": "backend",
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "migrate:deploy": "prisma migrate deploy",
+    "dev": "wrangler dev src/index.ts",
+    "predeploy": "npm run prisma:generate",
+    "deploy": "wrangler deploy --minify src/index.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg-worker": "^6.3.1",
+    "@prisma/client": "^6.3.1",
+    "@prisma/extension-accelerate": "^1.1.0",
+    "@prisma/pg-worker": "^6.3.1",
+    "@tavish_batra/blog-common": "^1.0.0",
+    "hono": "^4.5.10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240529.0",
+    "prisma": "^6.3.1",
+    "wrangler": "^4.107.0"
+  }
+}

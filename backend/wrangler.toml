@@ -1,0 +1,10 @@
+name = "tavish-medium-backend"
+main = "src/index.ts"
+compatibility_date = "2026-07-06"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Runtime bindings required as Cloudflare Worker secrets:
+# - DATABASE_URL: Prisma Accelerate prisma:// URL, or a PostgreSQL URL supported by
+#   @prisma/adapter-pg-worker.
+# - JWT_SECRET: secret used to sign and verify Hono JWTs.

@@ -1,0 +1,29 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id       String  @id @default(uuid())
+  email    String  @unique
+  name     String?
+  password String
+  post     Post[]
+}
+
+model Post {
+  id        String  @id @default(uuid())
+  title     String
+  content   Json
+  published Boolean @default(false)
+  publishedOn DateTime @default(now())
+  createdAt DateTime @default(now())
+  authorId  String
+  author    User    @relation(fields: [authorId], references: [id])
+}
